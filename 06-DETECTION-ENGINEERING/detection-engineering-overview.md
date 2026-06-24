@@ -1,0 +1,433 @@
+# Detection Engineering Overview
+
+## 1. Purpose
+
+This document explains the detection engineering design used in the **API Security Observatory** project.
+
+Detection engineering is the process of building, testing, validating, and documenting security detections that help identify suspicious or malicious activity.
+
+In this project, detection engineering is focused on API security events, gateway activity, blocked attacks, OWASP API Top 10 indicators, API risk scoring, and traffic anomaly detection.
+
+---
+
+## 2. Detection Engineering Objective
+
+The objective of this detection layer is to:
+
+* Detect suspicious API requests
+* Identify blocked attack attempts
+* Map API requests to OWASP API Security Top 10 categories
+* Score API request risk
+* Generate structured security logs
+* Query detections using LogQL
+* Query traffic metrics using PromQL
+* Visualize detections in Grafana
+* Support SOC-style investigation workflows
+
+---
+
+## 3. Detection Sources
+
+The project uses two main detection sources.
+
+| Source                | Detection Type                                                           |
+| --------------------- | ------------------------------------------------------------------------ |
+| Kong Gateway          | Gateway-level blocking, authentication, rate limiting, request metrics   |
+| Flask API Risk Engine | API request scoring, OWASP API Top 10 mapping, structured JSON risk logs |
+
+Kong is responsible for gateway-layer controls.
+
+The Flask API risk engine is responsible for request-level analysis and categorization.
+
+---
+
+## 4. Detection Flow
+
+```text
+Client / Security Tool
+        |
+        v
+Kong API Gateway
+        |
+        |-- API key authentication
+        |-- Rate limiting
+        |-- Active blocking
+        |-- Prometheus metrics
+        |
+        v
+Flask API Service
+        |
+        |-- Risk engine analysis
+        |-- OWASP API Top 10 mapping
+        |-- Structured JSON logs
+        |
+        v
+Promtail
+        |
+        v
+Loki
+        |
+        v
+Grafana
+```
+
+This flow allows both prevention and detection to be demonstrated in one local lab.
+
+---
+
+## 5. Main Detection Layers
+
+The project uses four detection layers.
+
+| Layer                      | Purpose                                                      |
+| -------------------------- | ------------------------------------------------------------ |
+| Gateway Security Detection | Detects blocked payloads and gateway events                  |
+| API Risk Scoring           | Scores suspicious API requests                               |
+| OWASP API Top 10 Mapping   | Maps request patterns to OWASP API categories                |
+| Anomaly Detection          | Detects abnormal API request volume using Prometheus metrics |
+
+---
+
+## 6. Gateway-Level Detection
+
+Kong Gateway detects and blocks high-confidence malicious payloads before they reach the Flask API.
+
+Examples of blocked payload indicators:
+
+```text
+UNION
+<script>
+javascript:
+../../
+cat /etc/passwd
+curl
+wget
+```
+
+When a blocked payload is detected, Kong returns:
+
+```json
+{
+  "message": "Request blocked by API Security Observatory"
+}
+```
+
+Expected HTTP status:
+
+```text
+403 Forbidden
+```
+
+---
+
+## 7. Blocked Attack Log Detection
+
+Blocked attack logs are searched in Loki using LogQL.
+
+```logql
+{service_name="observatory-kong", stream="stderr"} |= "[BLOCKER]"
+```
+
+This query powers the Grafana **Blocked Attack Feed** panel.
+
+Example blocked attack log:
+
+```text
+[BLOCKER] UNION detected
+```
+
+---
+
+## 8. API Risk Scoring Detection
+
+Allowed requests are inspected by the Flask API risk engine.
+
+The risk engine evaluates:
+
+* HTTP method
+* Request path
+* Query string
+* Request body
+* Request headers
+* Authentication context
+* Suspicious keywords
+* OWASP API Top 10 indicators
+
+Example risk-scored request:
+
+```cmd
+curl -H "apikey: observatory-demo-key" "http://localhost:8000/api/risk-score?q=whoami"
+```
+
+Expected result:
+
+```json
+{
+  "risk_score": 35,
+  "risk_level": "MEDIUM",
+  "owasp_categories": [
+    "API8: Security Misconfiguration"
+  ],
+  "reasons": [
+    "Command injection indicator detected"
+  ]
+}
+```
+
+---
+
+## 9. Structured JSON Security Logs
+
+The Flask API emits structured JSON logs for risk-scored events.
+
+Example:
+
+```json
+{
+  "event_type": "api_risk_score",
+  "source": "api-security-observatory",
+  "method": "GET",
+  "path": "/api/risk-score",
+  "query_string": "q=whoami",
+  "risk_score": 35,
+  "risk_level": "MEDIUM",
+  "reasons": [
+    "Normal GET request baseline risk",
+    "Authenticated request context present",
+    "Command injection indicator detected"
+  ],
+  "owasp_categories": [
+    "API8: Security Misconfiguration"
+  ],
+  "timestamp": "2026-06-21T03:43:31.843475+00:00"
+}
+```
+
+Structured logs make detection events easier to query, parse, and visualize.
+
+---
+
+## 10. API Risk Events LogQL Query
+
+```logql
+{container="observatory-api"} |= "api_risk_score"
+```
+
+Purpose:
+
+```text
+Displays all API risk scoring events generated by the Flask API.
+```
+
+This query supports the Grafana **API Risk Events - Live** panel.
+
+---
+
+## 11. OWASP API Top 10 Mapping Query
+
+```logql
+{container="observatory-api"} |= "api_risk_score" |= "owasp_categories" | json
+```
+
+Purpose:
+
+```text
+Extracts OWASP API Top 10 category mappings from structured JSON logs.
+```
+
+This query supports the Grafana **OWASP API Top 10 Risk Mapping - Live** panel.
+
+---
+
+## 12. OWASP API Top 10 Detection Coverage
+
+The risk engine maps request indicators to the following categories:
+
+| Category | Detection Focus                                    |
+| -------- | -------------------------------------------------- |
+| API1     | Object identifier access patterns                  |
+| API2     | Authentication token or credential exposure        |
+| API3     | Sensitive object property manipulation             |
+| API4     | Resource consumption abuse indicators              |
+| API5     | Privileged function access attempts                |
+| API6     | Sensitive business flow abuse                      |
+| API7     | SSRF-style URL indicators                          |
+| API8     | Security misconfiguration and injection indicators |
+| API9     | Deprecated, debug, or undocumented API inventory   |
+| API10    | Unsafe external API consumption indicators         |
+
+---
+
+## 13. Anomaly Detection
+
+The project also includes metric-based anomaly detection using Prometheus and PromQL.
+
+Primary Kong metric:
+
+```promql
+kong_nginx_requests_total
+```
+
+Current one-minute request rate:
+
+```promql
+sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))
+```
+
+3-Sigma threshold:
+
+```promql
+avg_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m]) + 3 * stddev_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m])
+```
+
+This detects traffic spikes that exceed normal baseline behavior.
+
+---
+
+## 14. Detection Validation Tools
+
+The detections were validated using:
+
+| Tool                 | Purpose                              |
+| -------------------- | ------------------------------------ |
+| curl                 | Direct endpoint and payload testing  |
+| Burp Suite Community | Manual request replay and inspection |
+| OWASP ZAP            | Automated and manual API validation  |
+| Docker logs          | Container-level evidence             |
+| Loki                 | Log-based detection validation       |
+| Prometheus           | Metric-based validation              |
+| Grafana              | Dashboard visualization              |
+
+---
+
+## 15. Verified Detection Examples
+
+| Test                                      | Expected Result          |
+| ----------------------------------------- | ------------------------ |
+| `/health` with valid API key              | 200 OK                   |
+| `/health` without API key                 | Blocked by Kong          |
+| `q=UNION`                                 | Blocked by Kong          |
+| `q=../../etc/passwd`                      | Blocked by Kong          |
+| `q=whoami`                                | API8 risk event          |
+| `user_id=1002`                            | API1 risk event          |
+| `token=abc123`                            | API2 risk event          |
+| `role=admin`                              | API3 risk event          |
+| `limit=10000`                             | API4 risk event          |
+| `action=delete`                           | API5 risk event          |
+| `coupon=FREE100`                          | API6 risk event          |
+| `url=http://127.0.0.1/admin`              | API7 risk event          |
+| `debug=true`                              | API8 and API9 risk event |
+| `webhook_url=http://example.com/callback` | API10 risk event         |
+
+---
+
+## 16. Detection Engineering Evidence
+
+Recommended evidence locations:
+
+```text
+10-EVIDENCE-VAULT\active-blocking\
+10-EVIDENCE-VAULT\owasp-api-top10\
+10-EVIDENCE-VAULT\grafana\
+10-EVIDENCE-VAULT\api\
+```
+
+Recommended evidence includes:
+
+* curl command output
+* Burp Suite request and response screenshots
+* OWASP ZAP alert screenshots
+* Grafana dashboard screenshots
+* Loki query screenshots
+* Prometheus metric proof
+* Docker container status output
+
+---
+
+## 17. Detection Quality Notes
+
+The project includes a false-positive improvement example.
+
+Earlier, the payload:
+
+```text
+action=delete
+```
+
+was incorrectly mapped to both API5 and API8.
+
+The reason was broad SQL keyword matching.
+
+The logic was improved to detect more specific SQL patterns such as:
+
+```text
+delete from
+drop table
+union select
+select ... from
+update ... set
+```
+
+Final result:
+
+```text
+action=delete -> API5 only
+```
+
+This shows detection tuning and false-positive reduction.
+
+---
+
+## 18. Honest Limitations
+
+This detection engineering layer is designed for a local educational lab.
+
+Known limitations:
+
+* Detection logic is rule-based and pattern-driven.
+* It does not replace a production SIEM.
+* It does not replace a production WAF.
+* It does not enforce real database-backed authorization.
+* It does not include user behavior analytics.
+* It does not include OAuth2 or JWT claim analysis.
+* It does not include full attack-chain correlation.
+* It does not include automated incident response.
+
+These limitations are documented honestly to avoid overstating the project.
+
+---
+
+## 19. Production Improvements
+
+For production maturity, this detection layer could be improved with:
+
+* SIEM integration
+* MITRE ATT&CK style mapping
+* Alert routing to Slack, Teams, email, or PagerDuty
+* Detection-as-code testing
+* API schema-aware detections
+* Per-user behavioral baselines
+* OAuth2 and JWT claim inspection
+* Redis-backed rate-limit telemetry
+* Machine-learning-assisted anomaly detection
+* Automated incident response playbooks
+* Threat intelligence enrichment
+
+---
+
+## 20. Professional Summary
+
+The detection engineering layer of the API Security Observatory demonstrates how API security events can be detected, scored, queried, visualized, and documented.
+
+It combines:
+
+* Kong Gateway controls
+* Flask API risk scoring
+* OWASP API Top 10 mapping
+* Loki log analytics
+* Prometheus metrics
+* Grafana dashboards
+* 3-Sigma anomaly detection
+
+This makes the project a strong industry-inspired API security monitoring and detection engineering portfolio project.
+

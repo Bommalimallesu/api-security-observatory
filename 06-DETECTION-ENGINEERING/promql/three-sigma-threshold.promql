@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+
+# Detection Name : 3-Sigma API Traffic Threshold
+
+# File           : three-sigma-threshold.promql
+
+# Data Source    : Prometheus
+
+# Metric Source  : Kong Gateway
+
+# Query Type     : PromQL
+
+# Project        : API Security Observatory
+
+# ---------------------------------------------------------------------------
+
+#
+
+# Purpose:
+
+# Calculate a statistical upper threshold for abnormal API request volume
+
+# using the 3-Sigma method.
+
+#
+
+# Detection Logic:
+
+# The query calculates:
+
+#
+
+# Average request rate over 15 minutes
+
+# +
+
+# 3 × Standard deviation of request rate over 15 minutes
+
+#
+
+# This threshold can be compared against the current Kong request rate to
+
+# identify possible traffic spikes.
+
+#
+
+# Expected Use:
+
+# - Grafana Panel: 3-Sigma API Traffic Threshold
+
+# - Security Monitoring: API traffic anomaly visibility
+
+# - Anomaly Detection: Statistical baseline threshold
+
+# - Evidence: Prometheus-based anomaly detection methodology
+
+#
+
+# Honest Scope:
+
+# This query only calculates the threshold. It does not trigger an alert by
+
+# itself. A separate comparison query or Grafana alert rule is required to
+
+# determine whether current traffic exceeds this threshold.
+
+#
+
+# This is a simple statistical lab method, not a production-grade anomaly
+
+# detection model.
+
+#
+
+# ---------------------------------------------------------------------------
+
+avg_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m]) + 3 * stddev_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m])

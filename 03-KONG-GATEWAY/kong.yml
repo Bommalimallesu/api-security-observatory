@@ -1,0 +1,66 @@
+_format_version: "3.0"
+
+plugins:
+  - name: prometheus
+
+consumers:
+  - username: observatory-client
+    keyauth_credentials:
+      - key: observatory-demo-key
+
+services:
+  - name: test-api
+    url: http://api:5000
+    routes:
+      - name: health-route
+        paths:
+          - "/health"
+        strip_path: false
+
+      - name: api-route
+        paths:
+          - "/api"
+        strip_path: false
+        plugins:
+          - name: key-auth
+            config:
+              key_names:
+                - apikey
+              hide_credentials: true
+
+          - name: rate-limiting
+            config:
+              minute: 20
+              policy: local
+
+          - name: pre-function
+            config:
+              access:
+                - |
+                  local function block_request()
+                      local qs = ngx.unescape_uri(ngx.var.query_string or ""):lower()
+
+                      local function block_if_found(pattern, reason)
+                          if string.find(qs, pattern, 1, true) then
+                              ngx.log(ngx.ERR, "[BLOCKER] " .. reason .. " detected")
+                              return kong.response.exit(403, {
+                                  message = "Request blocked by API Security Observatory",
+                                  detected_attack = reason
+                              })
+                          end
+                      end
+
+                      return block_if_found("union", "SQL injection keyword UNION")
+                          or block_if_found("<script>", "XSS script tag")
+                          or block_if_found("javascript:", "JavaScript URI")
+                          or block_if_found("../", "Path traversal")
+                          or block_if_found("/etc/passwd", "Linux passwd file access")
+                          or block_if_found("whoami", "Command injection keyword whoami")
+                          or block_if_found("curl ", "Command injection download tool curl")
+                          or block_if_found("wget ", "Command injection download tool wget")
+                          or block_if_found("cmd.exe", "Windows command shell execution")
+                          or block_if_found("powershell", "PowerShell command execution")
+                          or block_if_found("bash -c", "Linux shell command execution")
+                  end
+
+                  block_request()

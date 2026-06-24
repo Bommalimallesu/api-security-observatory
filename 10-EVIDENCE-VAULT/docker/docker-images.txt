@@ -1,0 +1,10 @@
+﻿IMAGE                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest                          a2d49ea686c2       13.1MB         3.95MB        
+api-security-observatory--api:latest   3166a78302bb        199MB           49MB   U    
+grafana/grafana:latest                 5dad0df181cb       1.47GB          352MB   U    
+grafana/loki:latest                    191d4fdfb726        207MB         47.7MB   U    
+grafana/promtail:latest                6cfa64ec432b        283MB         67.3MB   U    
+hello-world:latest                     96498ffd522e       25.9kB         9.49kB   U    
+kong:latest                            bcc27182e9bd        534MB          126MB   U    
+prom/prometheus:latest                 69f524141883        593MB          156MB   U    
+

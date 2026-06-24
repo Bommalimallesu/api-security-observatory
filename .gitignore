@@ -1,0 +1,193 @@
+# ============================================================
+# API Security Observatory - Git Ignore Rules
+# ============================================================
+# Purpose:
+# Keep the repository clean, safe, and professional before GitHub upload.
+# This file ignores local secrets, temporary files, build artifacts,
+# cache folders, tool sessions, backups, and large compressed files.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+
+
+# ------------------------------------------------------------
+# Python Virtual Environments
+# ------------------------------------------------------------
+
+venv/
+.venv/
+env/
+ENV/
+
+
+# ------------------------------------------------------------
+# Python Build Artifacts
+# ------------------------------------------------------------
+
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+
+# ------------------------------------------------------------
+# Environment Files and Secrets
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+*.secret
+*.secrets
+secrets/
+credentials/
+*.key
+*.pem
+*.p12
+*.pfx
+
+
+# ------------------------------------------------------------
+# Docker / Local Runtime
+# ------------------------------------------------------------
+
+*.pid
+docker-compose.override.yml
+
+data/
+volumes/
+docker-data/
+
+
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+
+*.log
+logs/
+log/
+*.out
+*.err
+
+
+# ------------------------------------------------------------
+# Temporary Files
+# ------------------------------------------------------------
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~$*
+
+
+# ------------------------------------------------------------
+# Operating System Files
+# ------------------------------------------------------------
+
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+
+# ------------------------------------------------------------
+# VS Code / IDE
+# ------------------------------------------------------------
+
+.vscode/
+.idea/
+*.code-workspace
+
+# Optional:
+# Uncomment this only if you intentionally want to keep project VS Code settings.
+# !.vscode/settings.json
+
+
+# ------------------------------------------------------------
+# Node / Frontend Artifacts
+# ------------------------------------------------------------
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+# ------------------------------------------------------------
+# Test / Cache / Coverage
+# ------------------------------------------------------------
+
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# ------------------------------------------------------------
+# Large / Local-Only Archives
+# ------------------------------------------------------------
+
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+
+# ------------------------------------------------------------
+# Security Tool Temporary Files
+# ------------------------------------------------------------
+
+.zap/
+zap-session/
+burp-state/
+*.burp
+
+
+# ------------------------------------------------------------
+# Local Cleanup / Backup Folders
+# ------------------------------------------------------------
+
+backup/
+backups/
+markdown-backup/
+api-security-observatory-markdown-backup/
+*-backup/
+*.backup
+
+
+# ------------------------------------------------------------
+# Do Not Ignore Project Evidence and Documentation
+# ------------------------------------------------------------
+# These folders are intentionally part of the portfolio repository.
+
+!10-EVIDENCE-VAULT/
+!10-EVIDENCE-VAULT/**
+
+!14-ARCHITECTURE-ASSETS/
+!14-ARCHITECTURE-ASSETS/**
+
+!17-PROJECT-AUDIT/
+!17-PROJECT-AUDIT/**
+
+!07-GRAFANA-DASHBOARDS/screenshots/
+!07-GRAFANA-DASHBOARDS/screenshots/**
+
+!09-COMPLIANCE-REPORTING/*.txt
+!09-COMPLIANCE-REPORTING/*.csv
+

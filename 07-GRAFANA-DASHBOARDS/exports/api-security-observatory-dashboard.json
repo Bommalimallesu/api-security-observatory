@@ -1,0 +1,349 @@
+{
+"annotations": {
+"list": []
+},
+"editable": true,
+"fiscalYearStartMonth": 0,
+"graphTooltip": 0,
+"id": null,
+"links": [],
+"panels": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"color": {
+"mode": "palette-classic"
+},
+"custom": {
+"axisLabel": "Requests per minute",
+"axisPlacement": "auto",
+"barAlignment": 0,
+"drawStyle": "line",
+"fillOpacity": 10,
+"gradientMode": "none",
+"hideFrom": {
+"legend": false,
+"tooltip": false,
+"viz": false
+},
+"lineInterpolation": "linear",
+"lineWidth": 1,
+"pointSize": 5,
+"scaleDistribution": {
+"type": "linear"
+},
+"showPoints": "never",
+"spanNulls": false,
+"stacking": {
+"group": "A",
+"mode": "none"
+},
+"thresholdsStyle": {
+"mode": "off"
+}
+},
+"mappings": [],
+"thresholds": {
+"mode": "absolute",
+"steps": [
+{
+"color": "green",
+"value": null
+}
+]
+},
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 8,
+"w": 24,
+"x": 0,
+"y": 0
+},
+"id": 1,
+"options": {
+"legend": {
+"calcs": [
+"mean",
+"max",
+"stdDev"
+],
+"displayMode": "table",
+"placement": "bottom"
+},
+"tooltip": {
+"mode": "multi"
+}
+},
+"pluginVersion": "9.0.0",
+"targets": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "sum(delta(kong_nginx_requests_total[1m]))",
+"legendFormat": "Current API Requests Per Minute",
+"refId": "A"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "avg_over_time((sum(delta(kong_nginx_requests_total[1m])))[15m:1m])",
+"legendFormat": "Traffic Baseline",
+"refId": "B"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "avg_over_time((sum(delta(kong_nginx_requests_total[1m])))[15m:1m]) + 3 * stddev_over_time((sum(delta(kong_nginx_requests_total[1m])))[15m:1m])",
+"legendFormat": "Upper 3-Sigma Threshold",
+"refId": "C"
+}
+],
+"title": "API Request Rate with 3-Sigma Anomaly Bounds",
+"type": "timeseries"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"color": {
+"mode": "thresholds"
+},
+"mappings": [],
+"thresholds": {
+"mode": "absolute",
+"steps": [
+{
+"color": "red",
+"value": null
+},
+{
+"color": "green",
+"value": 1
+}
+]
+},
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 6,
+"w": 8,
+"x": 0,
+"y": 8
+},
+"id": 2,
+"options": {
+"colorMode": "background",
+"graphMode": "area",
+"justifyMode": "center",
+"orientation": "auto",
+"reduceOptions": {
+"calcs": [
+"lastNotNull"
+],
+"fields": "",
+"values": false
+},
+"textMode": "auto"
+},
+"pluginVersion": "9.0.0",
+"targets": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "up",
+"legendFormat": "Service Availability",
+"refId": "A"
+}
+],
+"title": "Service Availability",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"color": {
+"mode": "palette-classic"
+},
+"mappings": [],
+"thresholds": {
+"mode": "absolute",
+"steps": [
+{
+"color": "green",
+"value": null
+}
+]
+},
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 6,
+"w": 8,
+"x": 8,
+"y": 8
+},
+"id": 3,
+"options": {
+"colorMode": "value",
+"graphMode": "area",
+"justifyMode": "center",
+"orientation": "auto",
+"reduceOptions": {
+"calcs": [
+"lastNotNull"
+],
+"fields": "",
+"values": false
+},
+"textMode": "auto"
+},
+"pluginVersion": "9.0.0",
+"targets": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "kong_nginx_requests_total",
+"legendFormat": "Total Kong HTTP Requests",
+"refId": "A"
+}
+],
+"title": "Total Kong HTTP Requests",
+"type": "stat"
+},
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"fieldConfig": {
+"defaults": {
+"color": {
+"mode": "thresholds"
+},
+"mappings": [],
+"thresholds": {
+"mode": "absolute",
+"steps": [
+{
+"color": "green",
+"value": null
+},
+{
+"color": "orange",
+"value": 1
+},
+{
+"color": "red",
+"value": 5
+}
+]
+},
+"unit": "short"
+},
+"overrides": []
+},
+"gridPos": {
+"h": 6,
+"w": 8,
+"x": 16,
+"y": 8
+},
+"id": 4,
+"options": {
+"colorMode": "background",
+"graphMode": "area",
+"justifyMode": "center",
+"orientation": "auto",
+"reduceOptions": {
+"calcs": [
+"lastNotNull"
+],
+"fields": "",
+"values": false
+},
+"textMode": "auto"
+},
+"pluginVersion": "9.0.0",
+"targets": [
+{
+"datasource": {
+"type": "prometheus",
+"uid": "${DS_PROMETHEUS}"
+},
+"expr": "sum(delta(kong_nginx_requests_total[1m]))",
+"legendFormat": "Requests Last Minute",
+"refId": "A"
+}
+],
+"title": "API Requests Last Minute",
+"type": "stat"
+}
+],
+"refresh": "5s",
+"schemaVersion": 36,
+"style": "dark",
+"tags": [
+"observatory",
+"api-security",
+"kong",
+"prometheus",
+"three-sigma"
+],
+"templating": {
+"list": [
+{
+"current": {
+"selected": false,
+"text": "Prometheus",
+"value": "Prometheus"
+},
+"hide": 0,
+"includeAll": false,
+"label": "Prometheus",
+"name": "DS_PROMETHEUS",
+"options": [],
+"query": "prometheus",
+"refresh": 1,
+"regex": "",
+"type": "datasource"
+}
+]
+},
+"time": {
+"from": "now-15m",
+"to": "now"
+},
+"timepicker": {},
+"timezone": "browser",
+"title": "API Security Observatory Basic",
+"uid": "obs01",
+"version": 1
+}

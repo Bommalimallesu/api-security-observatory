@@ -1,0 +1,4 @@
+﻿# HELP kong_nginx_requests_total Number of requests total
+# TYPE kong_nginx_requests_total gauge
+kong_nginx_requests_total{node_id="cf30b244-c438-4558-9902-7e25a7de93cc",subsystem="http"} 1801
+

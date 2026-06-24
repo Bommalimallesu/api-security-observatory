@@ -1,0 +1,348 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "API-SOC",
+      "folder": "API Security Observatory",
+      "interval": "1m",
+      "rules": [
+        {
+          "uid": "dfp63dbphuiv4a",
+          "title": "CRITICAL - Active Attack Campaign",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "instant",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "ffp38t61dx05cd",
+              "model": {
+                "editorMode": "code",
+                "expr": "sum(count_over_time({container=\"observatory-kong\"} |= \"[BLOCKER]\" [5m]))",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "queryType": "instant",
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "expression",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [5],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": ["C"]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "1m",
+          "annotations": {
+            "description": "Kong Gateway detected more than 5 blocked attacks within a 5-minute period. This may indicate an active attack campaign targeting the API infrastructure. Immediate investigation by the SOC team is required.",
+            "runbook_url": "https://github.com/Bommalimallesu/API-Security-Observatory/blob/main/docs/incident-response.md",
+            "summary": "CRITICAL: Multiple attacks detected and blocked by Kong Gateway."
+          },
+          "labels": {
+            "service": "kong",
+            "severity": "critical",
+            "team": "soc"
+          },
+          "isPaused": false,
+          "notification_settings": {
+            "receiver": "SOC Test Notification"
+          }
+        },
+        {
+          "uid": "bfp63xjnj35z4c",
+          "title": "HIGH - API Traffic Spike",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "dfp38r7vz2n0gb",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "dfp38r7vz2n0gb"
+                },
+                "editorMode": "code",
+                "expr": "rate(kong_nginx_requests_total[1m])",
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "expression",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [0.1],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": ["C"]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "1m",
+          "annotations": {
+            "description": "API request volume exceeded the defined threshold. This may indicate abuse, bot activity, denial-of-service attempts, or abnormal client behavior. SOC analysts should investigate the traffic source and validate whether mitigation actions are required.",
+            "summary": "HIGH: API traffic spike detected."
+          },
+          "labels": {
+            "service": "api",
+            "severity": "high",
+            "team": "soc"
+          },
+          "isPaused": false,
+          "notification_settings": {
+            "receiver": "SOC Test Notification"
+          }
+        },
+        {
+          "uid": "ffp64fk6d1wjke",
+          "title": "CRITICAL - Kong Gateway Down",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "dfp38r7vz2n0gb",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "dfp38r7vz2n0gb"
+                },
+                "editorMode": "code",
+                "expr": "up{job=\"kong\"}",
+                "hide": false,
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "expression",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [1],
+                      "type": "lt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": ["C"]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "1m",
+          "annotations": {
+            "description": "Grafana detected that Kong Gateway is no longer reporting healthy status metrics. API traffic may not be processed correctly and defensive controls may be unavailable. Immediate investigation by the SOC and platform teams is required.",
+            "summary": "CRITICAL: Kong Gateway is unavailable."
+          },
+          "labels": {
+            "service": "kong",
+            "severity": "critical",
+            "team": "soc"
+          },
+          "isPaused": false,
+          "notification_settings": {
+            "receiver": "SOC Test Notification"
+          }
+        },
+        {
+          "uid": "cfpp9rs06p91cf",
+          "title": "API Traffic 3-Sigma Anomaly Detected",
+          "condition": "C",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "dfp38r7vz2n0gb",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "dfp38r7vz2n0gb"
+                },
+                "editorMode": "code",
+                "expr": "sum(delta(kong_nginx_requests_total{subsystem=\"http\"}[1m])) - (avg_over_time(sum(delta(kong_nginx_requests_total{subsystem=\"http\"}[1m]))[15m:1m]) + 3 * stddev_over_time(sum(delta(kong_nginx_requests_total{subsystem=\"http\"}[1m]))[15m:1m]))",
+                "hide": false,
+                "instant": true,
+                "intervalMs": 1000,
+                "legendFormat": "__auto",
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "C",
+              "queryType": "expression",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [0],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": ["C"]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "1m",
+          "annotations": {
+            "description": "Current API request volume is above the calculated baseline plus three standard deviations. This may indicate API abuse, automated scanning, brute-force behavior, or denial-of-service style traffic.",
+            "summary": "API traffic exceeded the dynamic 3-Sigma anomaly threshold."
+          },
+          "labels": {
+            "detection_type": "three_sigma_anomaly",
+            "project": "api-security-observatory",
+            "severity": "high"
+          },
+          "isPaused": false,
+          "notification_settings": {
+            "receiver": "SOC Test Notification"
+          }
+        }
+      ]
+    }
+  ]
+}

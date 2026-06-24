@@ -1,0 +1,8 @@
+﻿NAME                     IMAGE                           COMMAND                  SERVICE      CREATED        STATUS                  PORTS
+observatory-api          api-security-observatory--api   "python app.py"          api          22 hours ago   Up 22 hours             5000/tcp
+observatory-grafana      grafana/grafana:latest          "/run.sh"                grafana      4 days ago     Up 23 hours             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+observatory-kong         kong:latest                     "/docker-entrypoint.â€¦"   kong         7 days ago     Up 22 hours (healthy)   0.0.0.0:8000-8001->8000-8001/tcp, [::]:8000-8001->8000-8001/tcp
+observatory-loki         grafana/loki:latest             "/usr/bin/loki -confâ€¦"   loki         7 days ago     Up 23 hours             0.0.0.0:3100->3100/tcp, [::]:3100->3100/tcp
+observatory-prometheus   prom/prometheus:latest          "/bin/prometheus --câ€¦"   prometheus   7 days ago     Up 23 hours             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+observatory-promtail     grafana/promtail:latest         "/usr/bin/promtail -â€¦"   promtail     7 days ago     Up 23 hours             
+

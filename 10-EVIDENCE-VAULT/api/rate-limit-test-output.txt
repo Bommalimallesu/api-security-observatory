@@ -1,0 +1,159 @@
+﻿============================================================
+API Security Observatory - Rate Limit Test
+============================================================
+
+[INFO] Target:
+http://localhost:8000/health
+
+[INFO] Sending repeated authenticated requests...
+[INFO] Expected result: first requests should return healthy, later requests may return rate limit exceeded.
+
+------------------------------
+Request 1
+{"status":"healthy"}
+
+------------------------------
+Request 2
+{"status":"healthy"}
+
+------------------------------
+Request 3
+{"status":"healthy"}
+
+------------------------------
+Request 4
+{"status":"healthy"}
+
+------------------------------
+Request 5
+{"status":"healthy"}
+
+------------------------------
+Request 6
+{"status":"healthy"}
+
+------------------------------
+Request 7
+{"status":"healthy"}
+
+------------------------------
+Request 8
+{"status":"healthy"}
+
+------------------------------
+Request 9
+{"status":"healthy"}
+
+------------------------------
+Request 10
+{"status":"healthy"}
+
+------------------------------
+Request 11
+{"status":"healthy"}
+
+------------------------------
+Request 12
+{"status":"healthy"}
+
+------------------------------
+Request 13
+{"status":"healthy"}
+
+------------------------------
+Request 14
+{"status":"healthy"}
+
+------------------------------
+Request 15
+{"status":"healthy"}
+
+------------------------------
+Request 16
+{"status":"healthy"}
+
+------------------------------
+Request 17
+{"status":"healthy"}
+
+------------------------------
+Request 18
+{"status":"healthy"}
+
+------------------------------
+Request 19
+{"status":"healthy"}
+
+------------------------------
+Request 20
+{"status":"healthy"}
+
+------------------------------
+Request 21
+{
+  "message":"API rate limit exceeded",
+  "request_id":"3eef78322bff5d3d569489750d8fa711"
+}
+------------------------------
+Request 22
+{
+  "message":"API rate limit exceeded",
+  "request_id":"1a66d24571180e2ee48c321bbf1ec42f"
+}
+------------------------------
+Request 23
+{
+  "message":"API rate limit exceeded",
+  "request_id":"0ec62427be86ef62acc7505b19e68c42"
+}
+------------------------------
+Request 24
+{
+  "message":"API rate limit exceeded",
+  "request_id":"4cdee6619ae48b6b6ef9eb6c45044c30"
+}
+------------------------------
+Request 25
+{
+  "message":"API rate limit exceeded",
+  "request_id":"b0230437632e7f4c63228840eb801107"
+}
+------------------------------
+Request 26
+{
+  "message":"API rate limit exceeded",
+  "request_id":"b503026601152518076f924ffd24847a"
+}
+------------------------------
+Request 27
+{
+  "message":"API rate limit exceeded",
+  "request_id":"cebff15171827245a84dda51c733b079"
+}
+------------------------------
+Request 28
+{
+  "message":"API rate limit exceeded",
+  "request_id":"b0d9f979d47b3453fba2c724fe2a1a33"
+}
+------------------------------
+Request 29
+{
+  "message":"API rate limit exceeded",
+  "request_id":"0ca45f4a54689b5e1271bb1be07b437f"
+}
+------------------------------
+Request 30
+{
+  "message":"API rate limit exceeded",
+  "request_id":"b9be7133da0ee6322b74457bf90fe72f"
+}
+
+============================================================
+Rate limit test completed.
+============================================================
+
+[INFO] Evidence meaning:
+If output contains "API rate limit exceeded", rate limiting is working.
+============================================================
+Press any key to continue . . . 

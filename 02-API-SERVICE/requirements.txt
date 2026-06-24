@@ -1,0 +1,13 @@
+
+# API Security Observatory - Python Dependencies
+# Backend service: Flask==3.0.3 API running inside Docker
+# Custom risk scoring logic is implemented locally in risk_engine.py
+
+Flask==3.0.3
+
+# Note:
+# No external risk-scoring package is required.
+# No database driver is required in the current local lab version.
+# No production WSGI server is included because this project currently uses
+# the Flask development server inside the Docker-based educational lab.
+

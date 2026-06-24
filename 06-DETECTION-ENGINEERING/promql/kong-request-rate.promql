@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+
+# Detection Name : Kong API Request Rate
+
+# File           : kong-request-rate.promql
+
+# Data Source    : Prometheus
+
+# Metric Source  : Kong Gateway
+
+# Query Type     : PromQL
+
+# Project        : API Security Observatory
+
+# ---------------------------------------------------------------------------
+
+#
+
+# Purpose:
+
+# Calculate the number of HTTP requests processed by Kong Gateway during
+
+# the last one-minute window.
+
+#
+
+# Detection Logic:
+
+# This query uses the Kong metric "kong_nginx_requests_total" and calculates
+
+# the delta over one minute. The result shows short-term API traffic volume.
+
+#
+
+# Expected Use:
+
+# - Grafana Panel: Kong API Request Rate
+
+# - Security Monitoring: API traffic visibility
+
+# - Anomaly Detection: Input for 3-Sigma traffic baseline logic
+
+# - Evidence: Gateway traffic monitoring validation
+
+#
+
+# Honest Scope:
+
+# This query measures request volume only. It does not identify whether
+
+# traffic is malicious by itself. It becomes security-relevant when combined
+
+# with rate limiting, blocked attack logs, risk events, and anomaly thresholds.
+
+#
+
+# ---------------------------------------------------------------------------
+
+sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))

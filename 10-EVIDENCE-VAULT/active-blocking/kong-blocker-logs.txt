@@ -1,0 +1,5 @@
+﻿2026/06/22 03:20:47 [error] 1412#0: *50811 [lua] [string "local function block_request()..."]:5: block_request(): [BLOCKER] UNION detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=UNION HTTP/1.1", host: "localhost:8000", request_id: "4d18892dd60be149c9076648699afc72"
+
+2026/06/22 03:28:33 [error] 1410#0: *51828 [lua] [string "local function block_request()..."]:20: block_request(): [BLOCKER] Path traversal detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=../../etc/passwd HTTP/1.1", host: "localhost:8000", request_id: "b50ba34ee8845702bfbc802ad5849563"
+
+2026/06/22 03:53:44 [error] 1408#0: *55950 [lua] [string "local function block_request()..."]:10: block_request(): [BLOCKER] XSS script tag detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=<script>alert(1)</script> HTTP/1.1", host: "localhost:8000", request_id: "28458500be33ed5c7927ae4e271ebb54"

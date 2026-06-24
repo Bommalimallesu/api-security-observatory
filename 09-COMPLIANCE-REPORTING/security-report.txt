@@ -1,0 +1,74 @@
+API Security Observatory - Compliance Style Report
+============================================================
+Generated At: 2026-06-23 09:46:10
+Scope: Local Docker-based defensive cybersecurity lab
+Status Note: This report is for portfolio and lab validation evidence.
+============================================================
+
+Control: Docker Stack Startup
+Status : PASS
+Evidence: Docker Compose stack started successfully with API, Kong, Grafana, Loki, Prometheus, and Promtail containers.
+------------------------------------------------------------
+Control: API Gateway Routing
+Status : PASS
+Evidence: Kong Gateway successfully routed authenticated traffic to the Flask API health endpoint.
+------------------------------------------------------------
+Control: API Key Authentication
+Status : PASS
+Evidence: Requests without the required API key are blocked by Kong Gateway.
+------------------------------------------------------------
+Control: Active Blocking - SQL Injection Style Payload
+Status : PASS
+Evidence: UNION payload was blocked and Kong generated a BLOCKER log.
+------------------------------------------------------------
+Control: Active Blocking - Path Traversal Payload
+Status : PASS
+Evidence: Path traversal style payload was blocked by the gateway policy.
+------------------------------------------------------------
+Control: Active Blocking - XSS Style Payload
+Status : PASS
+Evidence: XSS script-tag style payload was blocked by the gateway policy.
+------------------------------------------------------------
+Control: Rate Limiting
+Status : PASS
+Evidence: Repeated requests triggered the Kong rate limiting response in the local lab.
+------------------------------------------------------------
+Control: Prometheus Metrics Exposure
+Status : PASS
+Evidence: Kong exposed Prometheus-compatible metrics including kong_nginx_requests_total.
+------------------------------------------------------------
+Control: Grafana Dashboarding
+Status : PASS
+Evidence: Grafana dashboard and visual security panels were created for the local lab.
+------------------------------------------------------------
+Control: Grafana Alert Rules
+Status : INFO
+Evidence: Grafana alert rules were configured/exported. Notification delivery must be verified separately.
+------------------------------------------------------------
+Control: Email Alert Delivery
+Status : NOT VERIFIED
+Evidence: Email alert delivery is not marked as PASS unless a real Grafana alert email is received and documented.
+------------------------------------------------------------
+Control: Burp Suite Validation
+Status : PASS
+Evidence: Burp Suite was used for manual API request and response validation.
+------------------------------------------------------------
+Control: OWASP ZAP Validation
+Status : PASS
+Evidence: OWASP ZAP was used for local API validation and finding review.
+------------------------------------------------------------
+Control: OWASP API Top 10 Safe Validation
+Status : PARTIAL
+Evidence: API2, API4, and selected active blocking cases were verified. Other categories are simulated or documented.
+------------------------------------------------------------
+Control: Evidence Vault
+Status : PASS
+Evidence: Validation evidence is organized under 10-EVIDENCE-VAULT.
+------------------------------------------------------------
+
+Honest Limitations
+------------------------------------------------------------
+This project is a local lab, not a production SOC platform.
+OWASP API Top 10 validation is safe and partial, not full production coverage.
+Email alert delivery is not verified unless a real alert email was received.
+Active blocking is pattern-based and designed for controlled local validation.

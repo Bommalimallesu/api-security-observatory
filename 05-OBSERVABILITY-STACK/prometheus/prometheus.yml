@@ -1,0 +1,10 @@
+# prometheus.yml – Prometheus scrape configuration
+
+global:
+  scrape_interval: 15s   # How often to scrape metrics from targets
+
+scrape_configs:
+  - job_name: 'kong'
+    metrics_path: /metrics        # Kong exposes metrics at /metrics on the admin API
+    static_configs:
+      - targets: ['kong:8001']    # 'kong' is the container name, port 8001 (admin)

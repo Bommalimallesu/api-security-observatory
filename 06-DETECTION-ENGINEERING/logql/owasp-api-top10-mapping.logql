@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------------------
+
+# Detection Name : OWASP API Top 10 Risk Mapping
+
+# File           : owasp-api-top10-mapping.logql
+
+# Data Source    : Loki
+
+# Log Source     : observatory-api
+
+# Query Type     : LogQL
+
+# Project        : API Security Observatory
+
+# ---------------------------------------------------------------------------
+
+#
+
+# Purpose:
+
+# Detect and display API requests that were mapped to OWASP API Security
+
+# Top 10 categories by the Flask API risk engine.
+
+#
+
+# Detection Logic:
+
+# The Flask API emits structured JSON logs containing "api_risk_score"
+
+# and "owasp_categories" fields. This query filters for those events and
+
+# parses the JSON so Grafana can display mapped API security risks.
+
+#
+
+# OWASP API Categories Covered:
+
+# - API1: Broken Object Level Authorization
+
+# - API2: Broken Authentication
+
+# - API3: Broken Object Property Level Authorization
+
+# - API4: Unrestricted Resource Consumption
+
+# - API5: Broken Function Level Authorization
+
+# - API6: Unrestricted Access to Sensitive Business Flows
+
+# - API7: Server Side Request Forgery
+
+# - API8: Security Misconfiguration
+
+# - API9: Improper Inventory Management
+
+# - API10: Unsafe Consumption of APIs
+
+#
+
+# Expected Use:
+
+# - Grafana Panel: OWASP API Top 10 Risk Mapping - Live
+
+# - SOC Review: API risk category visibility
+
+# - Evidence: OWASP API Top 10 detection validation
+
+#
+
+# Honest Scope:
+
+# This query depends on the project's custom risk_engine.py output.
+
+# It does not independently detect OWASP API Top 10 risks by itself.
+
+# The mapping quality depends on the rules implemented in the risk engine.
+
+#
+
+# ---------------------------------------------------------------------------
+
+{container="observatory-api"} |= "api_risk_score" |= "owasp_categories" | json

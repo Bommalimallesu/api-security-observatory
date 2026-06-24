@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+
+# Detection Name : 3-Sigma API Traffic Anomaly Score
+
+# File           : anomaly-score.promql
+
+# Data Source    : Prometheus
+
+# Metric Source  : Kong Gateway
+
+# Query Type     : PromQL
+
+# Project        : API Security Observatory
+
+# ---------------------------------------------------------------------------
+
+#
+
+# Purpose:
+
+# Calculate how far the current API request rate is above or below the
+
+# 3-Sigma traffic threshold.
+
+#
+
+# Detection Logic:
+
+# The query calculates:
+
+#
+
+# Current request rate
+
+# -
+
+# 3-Sigma threshold
+
+#
+
+# If the result is greater than 0, current traffic is above the calculated
+
+# anomaly threshold.
+
+#
+
+# Interpretation:
+
+# - Negative value : Traffic is below the anomaly threshold
+
+# - Zero           : Traffic is exactly at the threshold
+
+# - Positive value : Traffic is above the anomaly threshold
+
+#
+
+# Expected Use:
+
+# - Grafana Panel: 3-Sigma Anomaly Score
+
+# - Security Monitoring: Traffic spike visibility
+
+# - Anomaly Review: Shows how strongly current traffic exceeds baseline
+
+# - Evidence: Statistical anomaly detection demonstration
+
+#
+
+# Honest Scope:
+
+# This query provides a numeric anomaly score based on recent request volume.
+
+# It does not identify attack type, attacker identity, or business impact.
+
+#
+
+# This is a local lab detection method and should be tuned before any
+
+# production use.
+
+#
+
+# ---------------------------------------------------------------------------
+
+## sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))
+
+(
+avg_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m])
++
+3 * stddev_over_time(sum(delta(kong_nginx_requests_total{subsystem="http"}[1m]))[15m:1m])
+)

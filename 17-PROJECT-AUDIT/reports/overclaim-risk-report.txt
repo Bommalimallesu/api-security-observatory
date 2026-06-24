@@ -1,0 +1,45 @@
+ARCHITECTURE.md | Line 473: * Grafana alert delivery is not proven unless real email delivery is verified
+ARCHITECTURE.md | Line 475: * No enterprise SIEM integration yet
+CONTRIBUTING.md | Line 209: * Do not exaggerate the project as production-ready.
+CONTRIBUTING.md | Line 215: * Do not claim full OWASP API Top 10 production coverage.
+PROJECT-OVERVIEW.md | Line 460: * A full SIEM deployment
+QUICK-START-GUIDE.md | Line 459: Do not claim this project is production-ready.
+README.md | Line 881: * No enterprise SIEM integration yet
+SECURITY-DISCLAIMER.md | Line 135: * A production SIEM
+SECURITY-DISCLAIMER.md | Line 256: * The alert rules are production-ready
+01-INFRASTRUCTURE\docker-compose-architecture.md | Line 21: This project uses Docker Compose as the main deployment method. It was not deployed using Kubernetes, Minikube, or a public cloud platform in the current completed version.
+01-INFRASTRUCTURE\infrastructure-overview.md | Line 37: This project was not deployed to Kubernetes, Minikube, AWS, Azure, or any public cloud environment. Those are future improvement options, not part of the current completed implementation.
+02-API-SERVICE\api-endpoints.md | Line 587: It should not be described as a production-ready API service.
+02-API-SERVICE\api-endpoints.md | Line 600: * No Kubernetes deployment is implemented
+02-API-SERVICE\api-endpoints.md | Line 601: * No cloud deployment is implemented
+03-KONG-GATEWAY\authentication-policy.md | Line 21: | OAuth2 authentication                        | Not implemented |
+03-KONG-GATEWAY\authentication-policy.md | Line 22: | JWT authentication                           | Not implemented |
+03-KONG-GATEWAY\authentication-policy.md | Line 23: | mTLS authentication                          | Not implemented |
+04-OWASP-API-TOP-10-DETECTION\owasp-api-top10-overview.md | Line 43: The system does not claim to replace a production WAF, API security platform, or SIEM. It is an educational and portfolio-grade security observability project designed to demonstrate industry-style detection workflows.
+04-OWASP-API-TOP-10-DETECTION\risk-scoring-methodology.md | Line 22: The score is not meant to be a production-grade machine learning model. It is a transparent, rule-based scoring engine designed for educational security monitoring and portfolio demonstration.
+05-OBSERVABILITY-STACK\telemetry-overview.md | Line 401: * No SIEM integration is currently implemented.
+06-DETECTION-ENGINEERING\anomaly-detection-methodology.md | Line 30: This project does not claim that the anomaly detection system is production-ready.
+06-DETECTION-ENGINEERING\anomaly-detection-methodology.md | Line 271: * It is not production-ready without further tuning and evidence.
+06-DETECTION-ENGINEERING\anomaly-detection-methodology.md | Line 279: To make this approach more production-ready, the following improvements would be required:
+06-DETECTION-ENGINEERING\detection-engineering-overview.md | Line 388: * It does not replace a production SIEM.
+07-GRAFANA-DASHBOARDS\alerting-guide.md | Line 322: Email alerting configuration is documented. Verified email delivery evidence should be added only after a successful Grafana test alert is received.
+07-GRAFANA-DASHBOARDS\notification-policy.md | Line 205: Email contact point is documented but email delivery is not yet verified.
+08-SECURITY-VALIDATION\validation-methodology.md | Line 363: This does not include enterprise SIEM integration.
+13-PROJECT-DOCUMENTATION\interview-explanation.md | Line 493: ## Q9. Is this production-ready?
+13-PROJECT-DOCUMENTATION\interview-explanation.md | Line 495: No. This is a local portfolio lab. It demonstrates security engineering concepts, but it is not a production SOC platform. Production readiness would require stronger secret management, OAuth2 or JWT, real SIEM integration, hardened deployment, cloud or Kubernetes deployment, alert delivery verification, and stronger authorization test cases.
+13-PROJECT-DOCUMENTATION\interview-explanation.md | Line 507: * No enterprise SIEM integration yet
+13-PROJECT-DOCUMENTATION\interview-explanation.md | Line 509: * Grafana email delivery is not marked verified unless a real email alert is received
+13-PROJECT-DOCUMENTATION\limitations-and-future-work.md | Line 313: ## 12. No Enterprise SIEM Integration Yet
+13-PROJECT-DOCUMENTATION\limitations-and-future-work.md | Line 319: It is not integrated with a traditional enterprise SIEM.
+16-ROADMAP\kubernetes-deployment-plan.md | Line 7: This document explains how the project could be migrated to Kubernetes in the future for improved scalability, service management, and production-style deployment.
+16-ROADMAP\kubernetes-deployment-plan.md | Line 312: No Kubernetes manifests have been fully implemented in the current version.
+16-ROADMAP\kubernetes-deployment-plan.md | Line 318: Migrating the API Security Observatory to Kubernetes would make the project more production-oriented and closer to real enterprise platform security environments.
+16-ROADMAP\oauth2-jwt-enhancement.md | Line 280: OAuth2 and JWT authentication would improve the security and enterprise readiness of the API Security Observatory.
+16-ROADMAP\oauth2-jwt-enhancement.md | Line 282: The current API Key Authentication successfully demonstrates authentication controls, while OAuth2 and JWT represent the next stage of authentication maturity for future versions of the project.
+16-ROADMAP\production-hardening-roadmap.md | Line 7: This document outlines future enhancements required to transition the platform toward a production-ready deployment model.
+16-ROADMAP\siem-integration-plan.md | Line 7: This document outlines a future enhancement to integrate the platform with enterprise Security Information and Event Management (SIEM) solutions.
+16-ROADMAP\siem-integration-plan.md | Line 40: Enterprise security teams typically use SIEM platforms to:
+16-ROADMAP\siem-integration-plan.md | Line 85: Grafana              Enterprise SIEM
+16-ROADMAP\siem-integration-plan.md | Line 308: No enterprise SIEM platform has been integrated in the current version.
+16-ROADMAP\siem-integration-plan.md | Line 316: Future SIEM integration would extend the platform into a more enterprise-oriented SOC monitoring solution by enabling advanced threat hunting, event correlation, incident investigation, and long-term security analytics.
+07-GRAFANA-DASHBOARDS\alert-rules\api-risk-score-alert.md | Line 280: * It is not a production SIEM correlation rule.

@@ -1,0 +1,128 @@
+﻿API Security Observatory - OWASP API Top 10 Validation Results 
+Generated At: 22-06-2026 11:52:18.22 
+Base URL: http://localhost:8000 
+ 
+NAME                     IMAGE                           COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+observatory-api          api-security-observatory--api   "python app.py"          api          30 minutes ago   Up 30 minutes             5000/tcp
+observatory-grafana      grafana/grafana:latest          "/run.sh"                grafana      33 minutes ago   Up 33 minutes             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+observatory-kong         kong:latest                     "/docker-entrypoint.â€¦"   kong         33 minutes ago   Up 33 minutes (healthy)   0.0.0.0:8000-8001->8000-8001/tcp, [::]:8000-8001->8000-8001/tcp
+observatory-loki         grafana/loki:latest             "/usr/bin/loki -confâ€¦"   loki         33 minutes ago   Up 33 minutes             0.0.0.0:3100->3100/tcp, [::]:3100->3100/tcp
+observatory-prometheus   prom/prometheus:latest          "/bin/prometheus --câ€¦"   prometheus   33 minutes ago   Up 33 minutes             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+observatory-promtail     grafana/promtail:latest         "/usr/bin/promtail -â€¦"   promtail     33 minutes ago   Up 33 minutes             
+ 
+[API1] Broken Object Level Authorization - Simulated validation 
+{"owasp_categories":[],"reasons":["Normal GET request baseline risk","Authenticated request context present"],"risk_level":"LOW","risk_score":5,"timestamp":"2026-06-22T06:22:18.540141+00:00"}
+ 
+ 
+[API2] Broken Authentication - Missing API key validation 
+{
+  "message":"No API key found in request",
+  "request_id":"9b0e9c41c8a02672e768a3195769d061"
+} 
+ 
+[API3] Broken Object Property Level Authorization - Simulated validation 
+{"owasp_categories":[],"reasons":["Normal GET request baseline risk","Authenticated request context present"],"risk_level":"LOW","risk_score":5,"timestamp":"2026-06-22T06:22:18.609785+00:00"}
+ 
+ 
+[API4] Unrestricted Resource Consumption - Rate limit validation 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{"status":"healthy"}
+ 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"2e7e6f12a8cd3f056ce73277d65e6c70"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"21ce7d78e2eeeb228c50a131039c6c1f"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"fae6552a3ee90b521434a14bf377760c"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"7e3c140c4cedff51f1e46c49ad809674"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"dee2b4545a4df052c7b4d31ec806b427"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"e0620765ab57c25e6f1ec4485550cc3a"
+} 
+{
+  "message":"API rate limit exceeded",
+  "request_id":"528c2c1ec86b5e0be69f134f58705e07"
+} 
+ 
+[ACTIVE BLOCKING] UNION payload validation 
+{"message":"Request blocked by API Security Observatory"} 
+[ACTIVE BLOCKING] Path traversal payload validation 
+{"message":"Request blocked by API Security Observatory"} 
+[ACTIVE BLOCKING] XSS script tag payload validation 
+{"message":"Request blocked by API Security Observatory"} 
+ 
+[KONG LOGS] Recent blocker logs 
+2026/06/22 06:06:35 [error] 1411#0: *7368 [lua] [string "local function block_request()..."]:5: block_request(): [BLOCKER] UNION detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=UNION HTTP/1.1", host: "localhost:8000", request_id: "07a4fc3155359c356801c217c0626e65"
+2026/06/22 06:06:35 [error] 1412#0: *7369 [lua] [string "local function block_request()..."]:20: block_request(): [BLOCKER] Path traversal detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=../../etc/passwd HTTP/1.1", host: "localhost:8000", request_id: "b1036f0f97cb8c6652800377ebb34a2e"
+2026/06/22 06:06:35 [error] 1407#0: *7370 [lua] [string "local function block_request()..."]:10: block_request(): [BLOCKER] XSS script tag detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=<script>alert(1)</script> HTTP/1.1", host: "localhost:8000", request_id: "e9e6b225501c3148e6f137386f9d084f"
+2026/06/22 06:08:38 [error] 1409#0: *7419 [lua] [string "local function block_request()..."]:5: block_request(): [BLOCKER] UNION detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=UNION HTTP/1.1", host: "localhost:8000", request_id: "065a596d6e9bcd445de4b47022999817"
+2026/06/22 06:08:38 [error] 1406#0: *7420 [lua] [string "local function block_request()..."]:20: block_request(): [BLOCKER] Path traversal detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=../../etc/passwd HTTP/1.1", host: "localhost:8000", request_id: "3109716e563e6c6fb5a0ff4a94d7697c"
+2026/06/22 06:08:39 [error] 1411#0: *7421 [lua] [string "local function block_request()..."]:10: block_request(): [BLOCKER] XSS script tag detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=<script>alert(1)</script> HTTP/1.1", host: "localhost:8000", request_id: "7bc04a15d4e8510b7ec6754657431e0d"
+2026/06/22 06:22:19 [error] 1406#0: *9508 [lua] [string "local function block_request()..."]:5: block_request(): [BLOCKER] UNION detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=UNION HTTP/1.1", host: "localhost:8000", request_id: "ad7b7f2ebcf2734f1789e920e29ff54c"
+2026/06/22 06:22:19 [error] 1410#0: *9509 [lua] [string "local function block_request()..."]:20: block_request(): [BLOCKER] Path traversal detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=../../etc/passwd HTTP/1.1", host: "localhost:8000", request_id: "1d43930970199944219e1e262eb00c0e"
+2026/06/22 06:22:19 [error] 1409#0: *9510 [lua] [string "local function block_request()..."]:10: block_request(): [BLOCKER] XSS script tag detected, client: 172.18.0.1, server: kong, request: "GET /api/echo?q=<script>alert(1)</script> HTTP/1.1", host: "localhost:8000", request_id: "aba2a66892060a2c20592230969b6814"
+ 
+VERIFIED CONTROLS: 
+- API2 Broken Authentication: missing API key blocked 
+- API4 Unrestricted Resource Consumption: rate limiting tested 
+- Active blocking: UNION, path traversal, and XSS payloads tested 
+ 
+SIMULATED / DOCUMENTED CONTROLS: 
+- API1 Broken Object Level Authorization 
+- API3 Broken Object Property Level Authorization 
+- API5 Broken Function Level Authorization 
+- API6 Sensitive Business Flows 
+- API7 Server Side Request Forgery 
+- API8 Security Misconfiguration 
+- API9 Improper Inventory Management 
+- API10 Unsafe Consumption of APIs 
+ 
+Honest Note: This script runs safe local validation tests only. 
+It does not prove full OWASP API Top 10 production coverage. 
+

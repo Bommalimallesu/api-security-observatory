@@ -1,0 +1,6 @@
+﻿Starting Flask API on port 5000...
+ * Serving Flask app 'app'
+ * Debug mode: off
+{"event_type": "api_risk_score", "source": "api-security-observatory", "method": "GET", "path": "/api/risk-score", "query_string": "category=API1&q=object_id_1002", "risk_score": 5, "risk_level": "LOW", "reasons": ["Normal GET request baseline risk", "Authenticated request context present"], "owasp_categories": [], "timestamp": "2026-06-22T01:55:02.921917+00:00"}
+{"event_type": "api_risk_score", "source": "api-security-observatory", "method": "GET", "path": "/api/risk-score", "query_string": "category=API3&q=isAdmin%3Dtrue", "risk_score": 5, "risk_level": "LOW", "reasons": ["Normal GET request baseline risk", "Authenticated request context present"], "owasp_categories": [], "timestamp": "2026-06-22T01:55:03.032155+00:00"}
+
